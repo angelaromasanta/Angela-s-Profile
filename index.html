@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Angela Romasanta | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+   
+    :root {
+      --bg: #fff5ed;
+      --card-bg: #fff1e6;
+      --pink: #f294c3;
+      --green: #b5d894;
+      --lavender: #d6bbf0;
+      --text: #5c4a3f;
+      --shadow: 0 5px 16px rgba(92, 74, 63, 0.08);
+      --radius: 22px;
+      --transition: all 0.35s ease;
+      scroll-padding-top: 90px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      scroll-behavior: smooth;
+      position: relative;
+    }
+
+    /* Floating cherry decorations */
+    body::before, body::after {
+      content: '🍒';
+      position: fixed;
+      font-size: 2.2rem;
+      opacity: 0.8;
+      z-index: 0;
+      pointer-events: none;
+    }
+    body::before { top: 120px; left: 40px; }
+    body::after { bottom: 40px; right: 40px; }
+
+    section {
+      padding: 100px 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: rgba(255, 241, 230, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px dashed rgba(242, 148, 195, 0.25);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      padding: 16px 32px;
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled {
+      background-color: rgba(255, 241, 230, 0.98);
+      box-shadow: var(--shadow);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: cursive;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--pink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 1.15rem;
+      flex-wrap: wrap; 
+    }
+
+    .nav-links a {
+      color: var(--pink);
+      text-decoration: none;
+      padding: 6px 16px;
+      border-radius: 14px;
+      transition: var(--transition);
+    }
+
+    .nav-links a.active, .nav-links a:hover {
+      background-color: var(--pink);
+      color: white;
+    }
+
+    /* Shared Section Headers */
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-header h2 {
+      font-size: 3rem;
+      color: var(--pink);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      font-size: 1.2rem;
+      opacity: 0.8;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.5rem, 12vw, 6rem);
+      color: var(--pink);
+      margin-bottom: 16px;
+    }
+
+    .hero .subtitle {
+      font-size: 1.5rem;
+      color: var(--green);
+      font-weight: 500;
+      margin-bottom: 28px;
+    }
+
+    .hero .description {
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      opacity: 0.8;
+    }
+
+    .hero-buttons {
+      margin-top: 36px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-solid {
+      background-color: var(--green);
+      color: white;
+      padding: 12px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    
+    .btn-solid:hover {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--green);
+      color: var(--green);
+      padding: 12px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--green);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* About Section */
+    .about-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .profile-img {
+      width: 100%;
+      border-radius: var(--radius);
+      border: 3px solid rgba(242, 148, 195, 0.3);
+      box-shadow: var(--shadow);
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .stat-card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .stat-card .number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--green);
+      display: block;
+    }
+
+    /* Card Grid System */
+    .grid-3 {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card .content {
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      opacity: 0.8;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    /* Certificate Cards */
+    .certificate-card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .certificate-card:hover {
+      transform: translateY(-6px);
+    }
+    .certificate-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .certificate-content {
+      padding: 20px;
+    }
+
+    /* Tech Stack */
+    .tech-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .tech-card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .tech-card h3 {
+      margin-bottom: 20px;
+      color: var(--pink);
+    }
+
+    .tech-tag {
+      display: inline-block;
+      background-color: var(--green);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 16px;
+      margin: 4px;
+      font-weight: 500;
+    }
+
+    /* Webinar Cards */
+    .webinar-card {
+      max-width: 900px;
+      margin: 0 auto 24px auto;
+      background-color: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .webinar-image {
+      width: 240px;
+      height: 170px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid rgba(242, 148, 195, 0.25);
+      flex-shrink: 0;
+    }
+
+    .webinar-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--green);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    /* Organization Cards */
+    .org-card {
+      max-width: 900px;
+      margin: 0 auto 24px auto;
+      background-color: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .org-image {
+      width: 85px;
+      height: 85px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid rgba(242, 148, 195, 0.25);
+      float: right;
+      margin: 0 0 16px 24px;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      max-width: 650px;
+      margin: 0 auto;
+      background-color: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-control {
+      width: 100%;
+      background-color: white;
+      border: 2px solid rgba(242, 148, 195, 0.2);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 8px 0 20px 0;
+      font-size: 1rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--pink);
+    }
+
+    button {
+      width: 100%;
+      background-color: var(--green);
+      border: none;
+      color: white;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    button:hover {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+    }
+
+    /* Javascript enhancement styles */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: var(--green);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 500;
+      z-index: 999;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 12px;
+        font-size: 0.9rem;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .webinar-card {
+        flex-direction: column;
+      }
+      .webinar-image {
+        width: 100%;
+        height: 180px;
+      }
+      .org-image {
+        float: none;
+        margin: 0 auto 20px auto;
+        display: block;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">Angela</div>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#profile">Profile</a>
+      <a href="#tech">Tech Stack</a>
+      <a href="#projects">Projects</a>
+      <a href="#webinars">Webinars</a>
+      <a href="#organizations">Organizations</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact Me</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO SECTION -->
+  <section id="home" class="hero">
+    <div>
+      <h1>Hello, I'm Angela Romasanta 🍒</h1>
+      <p class="subtitle">IT Student | Creative Designer | Frontend Developer</p>
+
+      <p class="description">
+        I’m a frontend developer who builds simple, responsive, and visually appealing websites. 
+        Explore my work to see how I turn ideas into real interfaces.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-solid">Contact Me</a>
+        <a href="#projects" class="btn-outline">View Projects</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE / ABOUT -->
+  <section id="profile" class="reveal">
+    <div class="section-header">
+      <h2>About Me</h2>
+    </div>
+
+    <div class="about-grid">
+      <div>
+        <img src="Profile.jfif" class="profile-img">
+      </div>
+      <div class="about-text">
+        <p>
+          I’m Angela Romasanta a frontend developer exploring the world of web technologies and building simple, functional digital projects. My journey in tech has introduced me to tools like HTML, CSS, JavaScript, React, and Figma, and I enjoy learning new ways to improve my skills.
+        </p>
+        <p>
+          While my studies in IT keep me busy, I’m more focused on experimenting with practical projects, taking small steps to create websites that are clean, responsive, and user-friendly. I believe in using technology to turn ideas into something real, one project at a time.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="number">2+</span>
+            <span>Projects</span>
+          </div>
+          <div class="stat-card">
+            <span class="number">2+</span>
+            <span>Webinars</span>
+          </div>
+          <div class="stat-card">
+            <span class="number">2+</span>
+            <span>Organizations</span>
+          </div>
+          <div class="stat-card">
+            <span class="number">2+</span>
+            <span>Certificates</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section id="tech" class="reveal">
+    <div class="section-header">
+      <h2>Tech Stack</h2>
+      <p>Here’s what I use to bring projects to life.</p>
+    </div>
+
+    <div class="tech-grid">
+      <div class="tech-card">
+        <h3> Programming Language</h3>
+        <span class="tech-tag">C#</span>
+        <span class="tech-tag">Java</span>
+        <span class="tech-tag">Python</span>
+      </div>
+
+      <div class="tech-card">
+        <h3> Web Development</h3>
+        <span class="tech-tag">HTML</span>
+        <span class="tech-tag">CSS</span>
+        <span class="tech-tag">JavaScript</span>
+        <span class="tech-tag">Bootstrap</span>
+      </div>
+
+      <div class="tech-card">
+        <h3> Database</h3>
+        <span class="tech-tag">MongoDB</span>
+        <span class="tech-tag">MySQL</span>
+      </div>
+
+      <div class="tech-card">
+        <h3> Development Tool</h3>
+        <span class="tech-tag">NetBeans</span>
+        <span class="tech-tag">Android Studio</span>
+        <span class="tech-tag">Visual Studio</span>
+        <span class="tech-tag">VS Code</span>
+      </div>
+
+      <div class="tech-card">
+        <h3> Version Control</h3>
+        <span class="tech-tag">GitHub</span>
+        <span class="tech-tag">Git</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <div class="section-header">
+      <h2>Featured Projects</h2>
+      <p>Here are some of the projects I’ve taken part in.</p>
+    </div>
+
+    <div class="grid-3">
+      <!-- Project 1 -->
+      <div class="card">
+        <img src="airline.png" alt="Voting System">
+        <div class="content">
+          <h3>Andrei Pacific Airline - Flight Booking System</h3>
+          <p>A web-based system designed to manage flight bookings efficiently. Users can search flights and book tickets through a simple and intuitive interface.</p>
+          <span class="tech-tag">Java</span>
+          <span class="tech-tag">Microsoft SQL Server</span>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="card">
+        <img src="Babybond.png" alt="Lab Monitor">
+        <div class="content">
+          <h3>BabyBond Ultrasound - Inventory</h3>
+          <p>An inventory management system that efficiently stores, tracks, and monitors the stock levels of medical supplies.</p>
+          <span class="tech-tag">C#</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEBINARS -->
+  <section id="webinars" class="reveal">
+    <div class="section-header">
+      <h2>Webinars</h2>
+      <p>Webinars I Attended</p>
+    </div>
+
+  <div class="webinar-card">
+      <img src="syntax.png" class="webinar-image">
+      <div>
+        <h3>SYNTAX Endgame — The Second IT Congress: Gaming Towards Excellence</h3>
+        <p>An IT congress organized by the SYNTAX organization of STI College Malolos, featuring a series of events focused on various topics such as the gaming industry in IT and leadership. Six of the biggest IT communities gathered to talk about the gaming industry in IT and leadership.</p>
+        <p style="margin-top: 16px; opacity: 0.7">📅 April 2024</p>
+      </div>
+    </div>
+
+    <div class="webinar-card">
+      <img src="cert.jfif" class="webinar-image">
+      <div>
+        <h3>Bridging Knowledge</h3>
+        <p>The seminar provided valuable insights into important topics in Information Technology, helping participants expand their knowledge of current industry trends and professional practices.</p>
+        <p style="margin-top: 16px; opacity: 0.7">📅 December 2024</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORGANIZATIONS -->
+  <section id="organizations" class="reveal">
+    <div class="section-header">
+      <h2>Organizations</h2>
+      <p>Organizations I Participate In</p>
+    </div>
+
+    <div class="org-card">
+      <img src="syntax logo.png" class="org-image">
+      <h3>SYNTAX Org</h3>
+      <p class="opacity-8 mb-3">Organization for the IT department of STI College Malolos that promotes learning, collaboration, and growth among IT students through various events.</p>
+
+      <span class="tech-tag">Gaming</span>
+      <span class="tech-tag">Mobile Legends</span>
+      <span class="tech-tag">Valorant</span>
+      <span class="tech-tag">Participated: 2023–2024</span>
+    </div>
+
+    <div class="org-card">
+      <img src="Blaze.png" class="org-image">
+      <h3>BLAZE Org</h3>
+      <span class="tech-tag">Founded 2026</span>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES SECTION -->
+  <section id="certificates" class="reveal">
+    <div class="section-header">
+      <h2>Certificates</h2>
+      <p>Certifications and achievements</p>
+    </div>
+
+    <div class="grid-3">
+      <!-- Certificate 1 -->
+      <div class="certificate-card">
+        <img src="cert.jfif" alt="Completion Certificate">
+        <div class="certificate-content">
+          <h4>Bridging Knowledge</h4>
+          <p class="opacity-70">Exploring Digital Divide, Cybersecurity and OS Trends, Professionalism in the IT Industry, and Programming.</p>
+          <p class="mt-2" style="color: var(--green);">🏅 Completed December 2024</p>
+        </div>
+      </div>
+
+      <!-- Certificate 2 -->
+      <div class="certificate-card">
+        <img src="SAP cert.png">
+        <div class="certificate-content">
+          <h4>SAP Modules</h4>
+          <p class="opacity-70">Completed a hands-on course on SAP S/4HANA focused on performing business processes using the Global Bike simulation model.</p>
+          <p class="mt-2" style="color: var(--green);">🏅 Completed June 2025</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <div class="section-header">
+      <h2>Contact Me</h2>
+      <p>Connect with me through the platforms below.</p>
+    </div>
+
+    <div class="contact-form">
+      <div class="hero-buttons">
+        <a href="https://www.facebook.com/share/16ZxxUauvo/?mibextid=wwXIfr" target="_blank" rel="noopener" class="btn-outline">📘 Facebook</a>
+        <a href="https://www.linkedin.com/in/angela-romasanta-6a21313b9" target="_blank" rel="noopener" class="btn-outline">💼 LinkedIn</a>
+        <a href="mailto:angelaromasanta74@gmail.com" class="btn-outline" id="email-btn">📧 angelaromasanta74@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast"></div>
+
+<script>
+  const navbar = document.querySelector('.navbar');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sections = document.querySelectorAll('section');
+  const revealElements = document.querySelectorAll('.reveal');
+  const toast = document.querySelector('.toast');
+  const emailBtn = document.querySelector('#email-btn');
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+
+
+    // Update active nav link
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 150;
+      if(window.scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if(link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+
+
+    revealElements.forEach(element => {
+      const elementTop = element.getBoundingClientRect().top;
+      if(elementTop < window.innerHeight - 150) {
+        element.classList.add('active');
+      }
+    });
+
+  });
+
+  emailBtn.addEventListener('click', async (e) => {
+    e.preventDefault();
+    await navigator.clipboard.writeText('angelaromasanta74@gmail.com');
+    
+    toast.textContent = 'Email copied to clipboard! 🍒';
+    toast.classList.add('show');
+
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2500);
+  });
+</script>
+
+</body>
+</html>
